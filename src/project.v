@@ -22,10 +22,10 @@ module tt_um_joh1x_prng (
   assign uio_oe  = 8'hff; // enable all IOs as outputs
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, 1'b0};
+  wire _unused = &{ena, uio_in 1'b0};
 
 
-  reg [7:0] rng_value;
+  reg [31:0] rng_value;
 
   reg state;
   localparam Start = 1'b0;
@@ -34,7 +34,8 @@ module tt_um_joh1x_prng (
   always @(posedge clk) begin
     case(state)
       Start: begin
-        rng_value <= ui_in; // input RNG seed
+        rng_value[7:0] <= ui_in; // input RNG seed
+        rng_value[31:8] <= 24'b0; // clear upper bits
         state <= Work;
       end
       Work: begin
