@@ -39,7 +39,7 @@ module tt_um_joh1x_prng (
         state <= Work;
       end
       Work: begin
-        rng_value <= rng_value * 32'd747796405 + 1;
+        rng_value <= rng_value * 32'd2 + 1;
       end
     endcase
   end
